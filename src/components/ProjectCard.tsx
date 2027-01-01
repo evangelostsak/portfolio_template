@@ -48,13 +48,11 @@ export function ProjectCard({ project }: { project: Project }) {
               </svg>
             </a>
           )}
-          {!project.link && !project.repo && (
-            <span className="text-xs text-neutral-500 dark:text-neutral-400 italic">Company project</span>
+          {project.note && (
+            <span className="text-xs text-neutral-500 dark:text-neutral-400">{project.note}</span>
           )}
         </div>
       </div>
     </article>
   );
 }
-
-

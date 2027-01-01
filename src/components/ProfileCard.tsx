@@ -47,7 +47,7 @@ export function ProfileCard() {
                   className="object-contain p-1 transition-transform group-hover:scale-105"
                 />
               </div>
-              <span className="mt-1.5 line-clamp-2 text-[10px] leading-tight font-medium text-neutral-600 dark:text-neutral-300">
+              <span className="mt-1.5 line-clamp-3 text-[10px] leading-tight font-medium text-neutral-600 dark:text-neutral-300">
                 {cert.title}
               </span>
               {cert.status === 'in-progress' && (

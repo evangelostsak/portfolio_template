@@ -12,12 +12,13 @@ type Props = {
 export function ProjectsBrowser({ projects }: Props) {
   const [query, setQuery] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [layout, setLayout] = useState<'list' | 'grid'>('list');
+  const [layout, setLayout] = useState<'list' | 'grid'>('grid');
 
   const allTags = useMemo(() => {
-    const set = new Set<string>();
-    projects.forEach((p) => p.tags.forEach((t) => set.add(t)));
-    return Array.from(set).sort((a, b) => a.localeCompare(b));
+    // Only tags shared by two or more projects are useful as filters.
+    const tags = projects.flatMap((p) => p.tags);
+    const shared = tags.filter((t, i) => tags.indexOf(t) !== i);
+    return Array.from(new Set(shared)).sort((a, b) => a.localeCompare(b));
   }, [projects]);
 
   const filtered = useMemo(() => {
@@ -63,6 +64,7 @@ export function ProjectsBrowser({ projects }: Props) {
                   ? 'bg-brand/15 text-brand border-brand/30'
                   : 'text-neutral-700 dark:text-neutral-200 border-neutral-300/40 dark:border-neutral-700/50 hover:bg-neutral-100/40 dark:hover:bg-neutral-800/40'
               )}
+              aria-pressed={layout === 'list'}
               onClick={() => setLayout('list')}
             >
               List
@@ -74,6 +76,7 @@ export function ProjectsBrowser({ projects }: Props) {
                   ? 'bg-brand/15 text-brand border-brand/30'
                   : 'text-neutral-700 dark:text-neutral-200 border-neutral-300/40 dark:border-neutral-700/50 hover:bg-neutral-100/40 dark:hover:bg-neutral-800/40'
               )}
+              aria-pressed={layout === 'grid'}
               onClick={() => setLayout('grid')}
             >
               Grid
@@ -87,6 +90,7 @@ export function ProjectsBrowser({ projects }: Props) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search projects..."
+              aria-label="Search projects"
               className="w-full rounded-lg border border-neutral-300/50 dark:border-neutral-700/60 bg-white/60 dark:bg-neutral-900/50 backdrop-blur px-3 py-2 outline-none focus:ring-2 focus:ring-brand/40"
             />
           </div>
@@ -103,6 +107,7 @@ export function ProjectsBrowser({ projects }: Props) {
           {allTags.map((tag) => (
             <button
               key={tag}
+              aria-pressed={selectedTags.includes(tag)}
               onClick={() => toggleTag(tag)}
               className={clsx(
                 'badge transition-colors border',
@@ -131,5 +136,3 @@ export function ProjectsBrowser({ projects }: Props) {
     </div>
   );
 }
-
-

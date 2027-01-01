@@ -7,18 +7,19 @@ import { AmbientDrift } from '../components/AmbientDrift';
 
 const inter = Inter({ subsets: ['latin'] });
 
+const title = `${profile.name} · ${profile.role}`;
+
 export const metadata: Metadata = {
-  title: `${profile.name} · ${profile.role}`,
+  title: { default: title, template: `%s · ${profile.name}` },
   description: profile.summary,
-  metadataBase: new URL('https://example.com'),
+  metadataBase: new URL(profile.siteUrl),
   openGraph: {
-    title: `${profile.name} · ${profile.role}`,
+    title,
     description: profile.summary,
-    url: 'https://example.com',
-    siteName: `${profile.name} Portfolio`,
-    images: ['/images/project-placeholder.svg'],
+    siteName: profile.name,
     type: 'website',
   },
+  twitter: { card: 'summary_large_image' },
   authors: [{ name: profile.name }],
 };
 
@@ -44,5 +45,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-

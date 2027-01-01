@@ -11,16 +11,31 @@ export type CvArticle = {
 
 export const cvArticles: CvArticle[] = [
   {
+    title: 'Software Engineer',
+    org: 'Infinito.Nexus',
+    location: 'Berlin, Germany',
+    period: 'Apr 2026 – Present',
+    bullets: [
+      'Build Ansible roles that deploy self-hosted applications with Docker, including Odoo, Penpot and OpenBao with Keycloak single sign-on.',
+      'Replaced three host-native WireGuard roles with one Dockerized role for servers, clients and hosts behind NAT, and added IPv6 transport for hubs without a public IPv4 address.',
+      'Wrote an end-to-end test that deploys to fresh hosts in Docker and checks the tunnels, NAT and MTU, plus Playwright tests for application sign-in.',
+      'Fixed Docker daemon settings that never reached production hosts, without overwriting the configuration already on them.',
+      'Contribute fixes upstream, including OpenPost and matrix-docker-ansible-deploy.',
+    ],
+    tags: ['Ansible', 'Docker', 'Python', 'Keycloak', 'LDAP', 'WireGuard', 'OpenBao', 'Playwright'],
+    type: 'work',
+  },
+  {
     title: 'Software Engineer | Cloud & Security',
     org: 'Webeet',
     location: 'Berlin, Germany (Remote)',
-    period: 'Oct 2024 – Present',
+    period: 'Oct 2024 – Apr 2026',
     bullets: [
       'Supported fast and reliable software delivery by designing, automating, and maintaining a cost-efficient AWS cloud platform.',
       'Improved release speed and consistency by developing and operating CI/CD pipelines (GitHub Actions, GitLab CI, Jenkins) that automate build, test, and deployment workflows.',
       'Reduced operational and security risk by embedding security controls into delivery processes, including vulnerability scanning, secrets management, and access governance.',
       'Enabled scalable and resilient services by implementing Docker and Kubernetes (EKS) for rolling deployments and efficient resource usage.',
-      'Increased infrastructure and pipeline reliability by applying standardized secure patterns such as network segmentation, least-privilege IAM, Terraform planning, linting, and automated security checks.'
+      'Increased infrastructure and pipeline reliability by applying standardized secure patterns such as network segmentation, least-privilege IAM, Terraform planning, linting, and automated security checks.',
     ],
     tags: ['AWS', 'Terraform', 'Terratest', 'WireGuard', 'Caddy', 'GitHub Actions', 'Docker', 'Security'],
     type: 'work',
@@ -87,5 +102,3 @@ export const cvArticles: CvArticle[] = [
     type: 'certification',
   },
 ];
-
-

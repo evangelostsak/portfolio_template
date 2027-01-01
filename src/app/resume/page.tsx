@@ -1,12 +1,47 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 import { profile } from '../../data/profile';
 import { EmailLink } from '../../components/EmailLink';
 import { ResumeActions } from '../../components/ResumeActions';
-import { cvArticles } from '../../data/cv';
+import { cvArticles, type CvArticle } from '../../data/cv';
+
+export const metadata: Metadata = { title: 'Resume', alternates: { canonical: '/resume' } };
+
+const sections: { heading: string; type: CvArticle['type'] }[] = [
+  { heading: 'Experience', type: 'work' },
+  { heading: 'Education', type: 'education' },
+  { heading: 'Certifications', type: 'certification' },
+];
+
+function Entry({ item }: { item: CvArticle }) {
+  return (
+    <article>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-semibold">{item.title}</h3>
+        {item.period && <span className="text-xs text-neutral-500 dark:text-neutral-400">{item.period}</span>}
+      </div>
+      <p className="text-neutral-600 dark:text-neutral-300">{[item.org, item.location].filter(Boolean).join(' · ')}</p>
+      <ul className="mt-2 list-disc pl-5 space-y-1">
+        {item.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+      {item.tags && (
+        <div className="mt-2 flex flex-wrap gap-2">
+          {item.tags.map((t) => (
+            <span key={t} className="badge">{t}</span>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
 
 export default function ResumePage() {
+  const [user, domain] = profile.email.split('@');
+
   return (
     <main className="min-h-screen flex flex-col">
       <Header />
@@ -14,115 +49,63 @@ export default function ResumePage() {
         <div className="card p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h1 className="section-title">Resume</h1>
-            <div className="flex items-center gap-3 flex-wrap">
-              <ResumeActions downloadLabel="Download 1 pager CV" />
-            </div>
+            <ResumeActions downloadLabel="Download 1 pager CV" />
           </div>
-          <div className="mt-6 space-y-4 text-sm leading-6">
-            <p className="font-semibold">{profile.name}</p>
-            <p className="text-neutral-600 dark:text-neutral-300">{profile.role}</p>
-            <p className="flex flex-wrap items-center gap-2">
-              <EmailLink user={profile.email.split('@')[0]} domain={profile.email.split('@')[1]} layout="inline-icon" />
-              <span className="text-neutral-400">·</span>
-              <span>{profile.location}</span>
-            </p>
-            {/* Moved Links up near location */}
-            {profile.links.length > 0 && (
-              <div className="links-bar flex items-center gap-2 text-sm mt-1 flex-nowrap overflow-x-auto pr-1 [-webkit-overflow-scrolling:touch] scrollbar-thin scrollbar-track-transparent scrollbar-thumb-neutral-300 dark:scrollbar-thumb-neutral-700">
-                {profile.links.map((l, idx) => {
-                  const isLast = idx === profile.links.length - 1;
-                  const iconSrc = l.label.toLowerCase().includes('github')
-                    ? '/images/logos/github.svg'
-                    : l.label.toLowerCase().includes('linked')
-                      ? '/images/logos/linkedin.svg'
-                      : undefined;
-                  const isMailto = l.href.startsWith('mailto:');
-                  return (
-                    <div key={l.href} className="flex items-center gap-1 shrink-0">
-                      <a
-                        className="inline-flex items-center gap-1 text-brand hover:underline"
-                        href={l.href}
-                        {...(!isMailto ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
-                      >
-                        {iconSrc && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={iconSrc} alt="" className="w-4 h-4 opacity-80" />
-                        )}
-                        <span>{l.label}</span>
-                        <span className="hidden print:inline text-neutral-500 ml-1">({l.href})</span>
-                      </a>
-                      {!isLast && <span className="text-neutral-400 dark:text-neutral-600">·</span>}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-            <hr className="border-neutral-200/60 dark:border-neutral-800/60" />
-            <p>{profile.summary}</p>
-            {/* Certifications Section */}
-            {cvArticles.some(a => a.type === 'certification') && (
+
+          <div className="mt-6 space-y-8 text-sm leading-6">
+            <div className="space-y-3">
               <div>
-                <p className="font-medium">Certifications</p>
-                <div className="mt-2 space-y-4">
-                  {cvArticles.filter(a => a.type === 'certification').map((a) => (
-                    <article key={`${a.title}-${a.org ?? ''}`}>                      
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h2 className="font-semibold">{a.title}</h2>
-                        {a.period && <span className="text-xs text-neutral-500 dark:text-neutral-400">{a.period}</span>}
-                      </div>
-                      {(a.org || a.location) && (
-                        <p className="text-sm text-neutral-600 dark:text-neutral-300">{[a.org, a.location].filter(Boolean).join(' · ')}</p>
-                      )}
-                      <ul className="mt-2 list-disc pl-5 space-y-1">
-                        {a.bullets.map((b, i) => (
-                          <li key={i}>{b}</li>
-                        ))}
-                      </ul>
-                      {a.tags && a.tags.length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          {a.tags.map((t) => (
-                            <span key={t} className="badge">{t}</span>
-                          ))}
-                        </div>
-                      )}
-                    </article>
+                <p className="text-lg font-semibold">{profile.name}</p>
+                <p className="text-neutral-600 dark:text-neutral-300">{profile.role} · {profile.location}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <EmailLink user={user} domain={domain} layout="inline-icon" />
+                {profile.links
+                  .filter((l) => !l.href.startsWith('mailto:'))
+                  .map((l) => (
+                    <a
+                      key={l.href}
+                      className="text-brand hover:underline"
+                      href={l.href}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      {l.label}
+                    </a>
+                  ))}
+              </div>
+              <p className="max-w-3xl">{profile.summary}</p>
+            </div>
+
+            {sections.map(({ heading, type }) => (
+              <section key={type}>
+                <h2 className="text-lg font-semibold text-brand">{heading}</h2>
+                <div className="mt-3 space-y-6">
+                  {cvArticles.filter((a) => a.type === type).map((a) => (
+                    <Entry key={`${a.title}-${a.org}`} item={a} />
                   ))}
                 </div>
-              </div>
-            )}
-            <div>
-              <p className="font-medium">Skills</p>
-              <p className="mt-1 text-neutral-700 dark:text-neutral-300">{profile.skills.join(' · ')}</p>
-            </div>
-            <div>
-              <p className="font-medium">Experience & Education</p>
-              <div className="mt-2 space-y-5">
-                {cvArticles.filter(a => a.type !== 'certification').map((a) => (
-                  <article key={`${a.title}-${a.org ?? ''}`}>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h2 className="font-semibold">{a.title}</h2>
-                      {a.period && <span className="text-xs text-neutral-500 dark:text-neutral-400">{a.period}</span>}
-                    </div>
-                    {(a.org || a.location) && (
-                      <p className="text-sm text-neutral-600 dark:text-neutral-300">{[a.org, a.location].filter(Boolean).join(' · ')}</p>
-                    )}
-                    <ul className="mt-2 list-disc pl-5 space-y-1">
-                      {a.bullets.map((b, i) => (
-                        <li key={i}>{b}</li>
-                      ))}
-                    </ul>
-                    {a.tags && a.tags.length > 0 && (
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {a.tags.map((t) => (
-                          <span key={t} className="badge">{t}</span>
-                        ))}
-                      </div>
-                    )}
-                  </article>
+              </section>
+            ))}
+
+            <section>
+              <h2 className="text-lg font-semibold text-brand">Skills</h2>
+              <dl className="mt-3 space-y-1">
+                {profile.skills.map(({ group, items }) => (
+                  <div key={group} className="sm:flex sm:gap-3">
+                    <dt className="sm:w-48 shrink-0 text-neutral-500 dark:text-neutral-400">{group}</dt>
+                    <dd>{items.join(', ')}</dd>
+                  </div>
                 ))}
-              </div>
-            </div>
+              </dl>
+            </section>
+
+            <section>
+              <h2 className="text-lg font-semibold text-brand">Languages</h2>
+              <p className="mt-3">{profile.languages.join(', ')}</p>
+            </section>
           </div>
+
           <div className="mt-8 text-sm">
             <Link className="text-brand hover:underline" href="/">Back to home</Link>
           </div>
@@ -132,5 +115,3 @@ export default function ResumePage() {
     </main>
   );
 }
-
-

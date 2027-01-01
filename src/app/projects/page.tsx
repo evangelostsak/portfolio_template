@@ -1,8 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 import { projects } from '../../data/projects';
 import { ProjectsBrowser } from '../../components/ProjectsBrowser';
+
+export const metadata: Metadata = { title: 'Projects', alternates: { canonical: '/projects' } };
 
 export default function ProjectsPage() {
   return (
@@ -19,5 +22,3 @@ export default function ProjectsPage() {
     </main>
   );
 }
-
-

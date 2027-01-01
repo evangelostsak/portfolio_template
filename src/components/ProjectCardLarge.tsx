@@ -4,7 +4,7 @@ import { type Project } from '../data/projects';
 export function ProjectCardLarge({ project }: { project: Project }) {
   return (
     <article className="card overflow-hidden group">
-      <div className="relative aspect-[16/9] sm:aspect-[21/9] overflow-hidden">
+      <div className="relative aspect-[16/9] overflow-hidden">
         <Image
           src={project.image}
           alt={project.title}
@@ -48,13 +48,11 @@ export function ProjectCardLarge({ project }: { project: Project }) {
               </svg>
             </a>
           )}
-          {!project.link && !project.repo && (
-            <span className="text-xs text-neutral-500 dark:text-neutral-400 italic">Company project</span>
+          {project.note && (
+            <span className="text-xs text-neutral-500 dark:text-neutral-400">{project.note}</span>
           )}
         </div>
       </div>
     </article>
   );
 }
-
-

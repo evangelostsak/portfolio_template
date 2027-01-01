@@ -11,60 +11,50 @@ export type Profile = {
   email: string;
   lookingFor: string;
   avatar: string;
+  siteUrl: string;
   resumeUrl: string;
-  skills: string[];
+  skills: { group: string; items: string[] }[];
+  languages: string[];
   links: LinkItem[];
 };
 
 export const profile: Profile = {
-  name: "Evangelos Tsakoudis",
-  role: "Cloud & DevSecOps Engineer",
+  name: 'Evangelos Tsakoudis',
+  role: 'Cloud & DevSecOps Engineer',
   summary:
-    "Cloud & DevSecOps Engineer with AWS certification and hands-on experience automating infrastructure, secure delivery pipelines, and resilient backend workloads. I bridge infrastructure-as-code (Terraform), cloud architecture, and test automation (Terratest / CI) to ship reliable, observable systems—while continuously levelling up in scalability, security, and cost-aware design.",
-  location: "Berlin, Germany",
-  email: "baggtsak55@gmail.com",
-  lookingFor: "Full-Time, Part-Time Roles",
-  avatar: "/images/photo.png",
-  resumeUrl: "/resume",
+    'AWS-certified DevSecOps engineer in Berlin. I build and run cloud and self-hosted infrastructure with Terraform, Ansible and Docker, and I test deployments end to end before they reach a server. At Infinito.Nexus I work on an open-source platform that puts self-hosted apps behind a single login.',
+  location: 'Berlin, Germany',
+  email: 'baggtsak55@gmail.com',
+  lookingFor: 'Full-Time, Part-Time Roles',
+  avatar: '/images/profile.png',
+  siteUrl: 'https://evangelostsak.com',
+  resumeUrl: '/resume',
   skills: [
-    // Core Cloud & Infra
-    "AWS",
-    "Terraform",
-    "Infrastructure as Code (IaC)",
-    // Languages & Backends
-    "Python",
-    "JavaScript",
-    "Golang",
-    // Containers / OS
-    "Docker",
-    "Linux",
-    "Windows",
-    // CI/CD & Automation
-    "GitHub Actions",
-    "CI/CD",
-    "Automation",
-    // Testing & Validation
-    "Terratest",
-    "Pytest",
-    "Jest",
-    // Security & Observability
-    "IAM",
-    "CloudWatch",
-    "EventBridge",
-    "Elastic Stack",
-    // Data & APIs
-    "Flask",
-    "Django",
-    "PostgreSQL",
-    "SQL",
-    "NoSQL",
-    "API Design",
-    // Collaboration / SCM
-    "Git",
+    {
+      group: 'Cloud & infrastructure',
+      items: ['AWS', 'Terraform', 'Ansible', 'Docker', 'Kubernetes (EKS)', 'Linux'],
+    },
+    {
+      group: 'CI/CD & testing',
+      items: ['GitHub Actions', 'GitLab CI', 'Jenkins', 'Terratest', 'Pytest', 'Playwright'],
+    },
+    {
+      group: 'Security & networking',
+      items: ['IAM', 'Keycloak', 'LDAP', 'OpenBao', 'WireGuard', 'Caddy'],
+    },
+    {
+      group: 'Observability',
+      items: ['CloudWatch', 'Prometheus', 'Grafana', 'Elastic Stack'],
+    },
+    {
+      group: 'Languages & data',
+      items: ['Python', 'Go', 'Bash', 'JavaScript', 'SQL', 'PostgreSQL', 'Flask', 'Django'],
+    },
   ],
+  languages: ['Greek (native)', 'English (C1)', 'German (C1)'],
   links: [
-    { label: "GitHub", href: "https://github.com/evangelostsak" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/evangelos-tsakoudis" },
-    { label: "Email", href: "mailto:baggtsak55@gmail.com" },
+    { label: 'GitHub', href: 'https://github.com/evangelostsak' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/evangelos-tsakoudis' },
+    { label: 'Email', href: 'mailto:baggtsak55@gmail.com' },
   ],
 };

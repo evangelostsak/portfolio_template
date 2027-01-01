@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Evangelos Tsakoudis - Resume</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;1,400&display=block">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 8.3pt/1.45 Montserrat, sans-serif; color: #2b2b2b; -webkit-print-color-adjust: exact; }
+  header { background: #233b4a; color: #fff; text-align: center; padding: 16pt 24pt 11pt; }
+  header img { width: 68pt; height: 68pt; border-radius: 50%; object-fit: cover; object-position: top; }
+  h1 { font-size: 19pt; line-height: 1.3; text-transform: uppercase; }
+  header .role { font-size: 13pt; }
+  header .contact { margin-top: 6pt; }
+  header a { color: #fff; }
+  main { padding: 13pt 24pt; }
+  h2 { font-size: 10.5pt; letter-spacing: 1pt; text-transform: uppercase; margin: 11pt 0 5pt; }
+  .row { display: flex; justify-content: space-between; margin-top: 6pt; }
+  .row span { color: #666; }
+  ul { padding-left: 14pt; margin-top: 3pt; }
+  li { margin-bottom: 1.5pt; }
+  main a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../public/images/profile.png" alt="">
+  <h1>Evangelos Tsakoudis</h1>
+  <p class="role">Cloud &amp; DevSecOps Engineer</p>
+  <p class="contact">baggtsak55@gmail.com | {{PHONE}} | Berlin, Germany | <a href="https://evangelostsak.com">Website</a> | <a href="https://www.linkedin.com/in/evangelos-tsakoudis">LinkedIn</a> | <a href="https://github.com/evangelostsak">GitHub</a></p>
+</header>
+<main>
+  <p>AWS-certified Cloud &amp; DevSecOps Engineer with hands-on experience building and running cloud and self-hosted infrastructure with Terraform, Ansible and Docker. Skilled in networking (WireGuard, Caddy, iptables), single sign-on (Keycloak, LDAP) and end-to-end testing of deployments.</p>
+
+  <h2>Experience</h2>
+  <div class="row"><p><b>Software Engineer</b> | <i>Infinito.Nexus</i></p><span>April 2026 - Present</span></div>
+  <ul>
+    <li>Build Ansible roles that deploy self-hosted applications with Docker, including Odoo, Penpot and OpenBao with Keycloak single sign-on.</li>
+    <li>Replaced three host-native WireGuard roles with one Dockerized role for servers, clients and hosts behind NAT, and added IPv6 transport for hubs without a public IPv4 address.</li>
+    <li>Wrote an end-to-end test that deploys to fresh hosts in Docker and checks the tunnels, NAT and MTU.</li>
+    <li>Fixed Docker daemon settings that never reached production hosts, without overwriting existing configuration.</li>
+    <li>Contribute fixes upstream, including OpenPost and matrix-docker-ansible-deploy.</li>
+  </ul>
+  <div class="row"><p><b>Software Engineer, Cloud &amp; Security</b> | <i>webeet.io</i></p><span>October 2024 - April 2026</span></div>
+  <ul>
+    <li>Designed, automated and maintained a cost-efficient AWS cloud platform for fast and reliable software delivery.</li>
+    <li>Developed and operated CI/CD pipelines (GitHub Actions, GitLab CI, Jenkins) that automate build, test and deployment.</li>
+    <li>Built security controls into delivery, including vulnerability scanning, secrets management and access governance.</li>
+    <li>Implemented Docker and Kubernetes (EKS) for rolling deployments and efficient resource usage.</li>
+    <li>Applied standard secure patterns such as network segmentation, least-privilege IAM and automated Terraform checks.</li>
+  </ul>
+
+  <h2>Projects</h2>
+  <ul>
+    <li><b>Animonio:</b> Studio for animated films that turns one text file into a finished video with voices, lip sync and captions (Python, Docker, Ansible).</li>
+    <li><b>Glucose Guardian:</b> Raspberry Pi bedside display and night alarm for glucose readings, in prototype stage (Python, systemd).</li>
+    <li><b><a href="https://cinnamon-und-sugar.de">Cinnamon &amp; Sugar</a>:</b> Website in three languages for a Berlin bakery, without a framework (JavaScript, Node.js).</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <ul>
+    <li><b>Cloud &amp; Infrastructure:</b> AWS (EC2, RDS, S3, VPC, ALB, IAM, CloudWatch, SNS, Lambda), Terraform, Ansible, Docker, Kubernetes (EKS), Linux</li>
+    <li><b>CI/CD &amp; Testing:</b> GitHub Actions, GitLab CI, Jenkins, Terratest (Go), Pytest, Playwright</li>
+    <li><b>Networking &amp; Security:</b> WireGuard, Caddy, iptables, IAM, Keycloak, LDAP, OpenBao, pipeline security</li>
+    <li><b>Monitoring:</b> Prometheus, Grafana, CloudWatch Metrics &amp; Alerts</li>
+    <li><b>Programming Languages &amp; Tools:</b> Python, Go, SQL, Bash, JavaScript, Git, Postman</li>
+  </ul>
+
+  <h2>Education</h2>
+  <div class="row"><p><b>Software Engineering Program</b> | Masterschool Institution of Technology</p><span>July 2024 - September 2025</span></div>
+  <ul><li>Industry-driven training in software and cloud engineering: AWS, Terraform, pipelines, Python, Flask, REST APIs and OOP.</li></ul>
+
+  <h2>Certificates</h2>
+  <ul>
+    <li><a href="https://www.credly.com/badges/fd81dc9b-56cd-4232-9f91-1f2c7bad3de6/public_url">AWS Certified Solutions Architect Associate (2025)</a></li>
+    <li><a href="https://www.credly.com/badges/41e54873-b4ee-42b7-8a92-a00ae3ca1bff/public_url">AWS Certified Cloud Practitioner (2025)</a></li>
+  </ul>
+
+  <h2>Languages</h2>
+  <p>Greek (Native), English (C1), German (C1)</p>
+</main>
+</body>
+</html>
