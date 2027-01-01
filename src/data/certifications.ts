@@ -22,6 +22,3 @@ export const certifications: Certification[] = [
     status: 'earned',
   }
 ];
-
-// NOTE: Place the image files at public/images/certifications/ with the exact filenames above.
-// Recommended size: square 220x220 (PNG). They will be auto-optimized by next/image.
